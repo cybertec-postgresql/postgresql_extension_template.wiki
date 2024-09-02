@@ -5,11 +5,8 @@ For absolute beginners.
 <details>
   <summary>Warning!</summary>
   I am not a PostgreSQL wizard, and this is not the best guide in the world. If
-  you think this guide is garbage, then you are right. If you can suggest
+  you think this article is garbage, then you are right. If you can suggest
   improvements, do it.
-
-  This not a guide, but rather a proper aggregation of the information already
-  available at the time of writing.
 </details>
 
 <details>
@@ -19,6 +16,12 @@ For absolute beginners.
   comfortable working within the <a href="https://linuxjourney.com/">Linux
   terminal</a>.
 </details>
+
+## Introduction
+
+This not a guide, but rather a proper aggregation of the information already
+available at the time of writing. My biggest effort is to not duplicate
+information, but to lead through it step by step.
 
 ## Compile PostgreSQL
 
