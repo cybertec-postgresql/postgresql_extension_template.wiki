@@ -55,6 +55,12 @@ tests, and where to find the entire compilation output.
 Read about PostgreSQL [versioning policy][7], notice they support five major
 versions at a time.
 
+## Run PostgreSQL
+
+`pg_ctl -D /path/to/cluster/dir start` is usually used to start PostgreSQL. To
+run the server in the foreground and see the logs, start the server binary
+directly `postgres -D /path/to/cluster/dir`.
+
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
 [3]: https://www.gnu.org/software/autoconf/
