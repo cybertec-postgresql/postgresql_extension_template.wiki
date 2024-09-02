@@ -11,7 +11,9 @@ For absolute beginners.
 
 <details>
   <summary>Prerequisites</summary>
-  Basic <a href="https://learnxinyminutes.com/docs/c/">C</a> and <a
+  Basic <a href="https://learnxinyminutes.com/docs/c/">C</a>, <a
+  href="https://learnxinyminutes.com/docs/git/">Git</a>, <a
+  href="https://makefiletutorial.com/">GNU Make</a> and <a
   href="https://learnxinyminutes.com/docs/sql/">SQL</a> knowledge, feeling
   comfortable working within the <a href="https://linuxjourney.com/">Linux
   terminal</a>.
