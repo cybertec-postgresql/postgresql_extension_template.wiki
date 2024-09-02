@@ -1,1 +1,52 @@
-Welcome to the `postgresql_extension_template` wiki!
+# PostgreSQL Development Introduction
+
+For absolute beginners.
+
+<details>
+  <summary>Warning!</summary>
+  I am not a PostgreSQL wizard, and this is not the best guide in the world. If
+  you think this guide is garbage, then you are right. If you can suggest
+  improvements, do it.
+
+  This not a guide, but rather a proper aggregation of the information already
+  available at the time of writing.
+</details>
+
+<details>
+  <summary>Prerequisites</summary>
+  Basic <a href="https://learnxinyminutes.com/docs/c/">C</a> and <a
+  href="https://learnxinyminutes.com/docs/sql/">SQL</a> knowledge, feeling
+  comfortable working within the <a href="https://linuxjourney.com/">Linux
+  terminal</a>.
+</details>
+
+## Compile PostgreSQL
+
+First, learn to compile and install PostgreSQL.
+
+Go to [git.postgresql.org][1], find `postgresql.git` and `git clone` that
+repository. A build system is used to compile PostgreSQL, the build system is
+responsible for finding the dependencies/libraries on disk and
+enabling/disabling features. PostgreSQL versions `16` and newer use [Meson][2]
+build system, `15` and older rely on [GNU Autoconf][3].
+
+Different build systems require different commands to compile the source code.
+A simple online search would give [this][4] page with showing you how to
+compile PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
+
+Visit all the URLs, make sure you understand the commands you have to enter.
+Compile and install all the currently supported major PostgreSQL versions. Have
+a quick walk throughout the source tree, `cd` to the root folder of the
+repository and observe `tree -d -L 5 | less` output. Have a look at `git tag`
+and `git branch --remote`. Use online search to figure out how to run unit
+tests, and where to find the entire compilation output.
+
+Read about PostgreSQL [versioning policy][6], notice they support five major
+versions at a time.
+
+[1]: https://git.postgresql.org/gitweb/
+[2]: https://mesonbuild.com/
+[3]: https://www.gnu.org/software/autoconf/
+[4]: https://www.postgresql.org/docs/current/installation.html
+[5]: https://wiki.postgresql.org/wiki/Meson
+[6]: https://www.postgresql.org/support/versioning/
