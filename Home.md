@@ -323,6 +323,87 @@ to install it. (Re)start the server, connect with `psql` to it, then invoke
 `CREATE EXTENSION my_extension;`. Now you can call execute the function from
 the extension with `SELECT postgres_func();`
 
+At this point you should look around, investigate, make sure you understand
+everything you have just read. Most importantly, *try to break things*,
+observe the errors, then fix them. Look at other extensions, try to install and
+use them, notice the differences in the process, some of them require more than
+`CREATE EXTENSION ...;`. Try to break other extensions, see what happens if you
+do not follow all the steps outlined in the installation requirements.
+
+## Core Contributions
+
+There is no outlined procedure on how to do it, and there is no precise
+definition of prerequisites either. There can only be a list of advice to
+follow, which can never be complete.
+
+First thing you absolutely have to do is to read [this book][9], it is the
+greatest overview of PostgreSQL *internals* out there. The book itself is brief
+and to the point.
+
+Second source of useful information are `README` files scattered across the
+source tree, use `find` to find them:
+
+```
+$ find . -iname readme
+./src/backend/utils/mb/README
+./src/backend/utils/misc/README
+./src/backend/access/gist/README
+./src/backend/access/brin/README
+./src/backend/access/rmgrdesc/README
+./src/backend/access/transam/README
+./src/backend/access/hash/README
+./src/backend/access/gin/README
+./src/backend/access/spgist/README
+./src/backend/access/nbtree/README
+./src/backend/regex/README
+./src/backend/snowball/README
+./src/backend/optimizer/README
+./src/backend/optimizer/plan/README
+...
+```
+
+Third is the comments above the funciton definitions (not prototypes):
+
+```c
+/*
+ * execCurrentOf
+ *
+ * Given a CURRENT OF expression and the OID of a table, determine which row
+ * of the table is currently being scanned by the cursor named by CURRENT OF,
+ * and return the row's TID into *current_tid.
+ *
+ * Returns true if a row was identified.  Returns false if the cursor is valid
+ * for the table but is not currently scanning a row of the table (this is a
+ * legal situation in inheritance cases).  Raises error if cursor is not a
+ * valid updatable scan of the specified table.
+ */
+bool
+execCurrentOf(CurrentOfExpr *cexpr,
+			  ExprContext *econtext,
+			  Oid table_oid,
+			  ItemPointer current_tid)
+{
+```
+
+This is the reason why it necessary to configure your code editor so that you
+can quickly jump to function/structure definitions.
+
+PostgreSQL also supplies [doxygen][10], but it is pointless as they do not
+write code comments in the required format so that doxygen can recognize them.
+
+A good way to get your feet wet is to participate in reviewing code during
+[commit fests][11].
+
+Your effort is all good, but it is crucial to reach out to other people for
+help. Join [mailing lists][12], attend [conferences][13], connect with other
+developers using whatever means. I would judge PostgreSQL community as
+civilized, I have never seen hostility, so do not hesitate asking.
+
+It is worth saying that being a good database administrator is not necessary
+for being a good database developer. Also, there are no people who know all
+about PostgreSQL, neither developers, nor administrators. Developers in
+particular, quite often, specialize on certain areas of PostgreSQL.
+
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
 [3]: https://www.gnu.org/software/autoconf/
@@ -331,3 +412,8 @@ the extension with `SELECT postgres_func();`
 [6]: https://git-scm.com/docs/git-worktree/en
 [7]: https://www.postgresql.org/support/versioning/
 [8]: https://www.postgresql.org/docs/current/extend-extensions.html#EXTEND-EXTENSIONS-FILES
+[9]: https://www.interdb.jp/pg/
+[10]: https://doxygen.postgresql.org/struct__avl__node.html
+[11]: https://commitfest.postgresql.org/
+[12]: https://wiki.postgresql.org/wiki/Mailing_Lists
+[13]: https://www.postgresql.org/about/eventarchive/
