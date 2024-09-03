@@ -5,7 +5,7 @@ For absolute beginners.
 <details>
   <summary>Warning!</summary>
   I am not a PostgreSQL wizard, and this is not the best guide in the world. If
-  you think this article is garbage, then you are right. If you can suggest
+  you think this article is garbage, you are probably right. If you can suggest
   improvements, do it.
 </details>
 
