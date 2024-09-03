@@ -118,6 +118,211 @@ execute.
 run the server in the foreground and see the logs, start the server binary
 directly `postgres -D /path/to/cluster/dir`.
 
+## Extension Development
+
+Before you start contributing code to PostgreSQL, it is easier to begin with
+extension development in C. Let us create an extension to define a function
+that returns a string:
+
+```
+postgres=# select postgres_func();
+      postgres_func
+--------------------------
+ Hello from my extension!
+(1 row)
+
+postgres=#
+```
+
+To create such an extension we need to write:
+
+* C source code, the extension itself.
+* SQL glue code of the extension.
+* Control file, extension metadata.
+* `Makefile`.
+
+### C Code
+
+Save as `my_extension.c`:
+
+```c
+/* Supplied with PostgreSQL, contain the following macro definitions. */
+#include "postgres.h"
+#include "fmgr.h"
+
+/* Linker magic, each PostgreSQL extension must have it. */
+PG_MODULE_MAGIC;
+
+/* C function prototypes. */
+static const char *c_func(void);
+Datum postgres_func(PG_FUNCTION_ARGS);
+
+/* Internal C function, declare them as usual. */
+const char *
+c_func(void)
+{
+	const char *msg = "Hello from my extension!";
+	return msg;
+}
+
+PG_FUNCTION_INFO_V1(postgres_func);
+/* Functions defined like the one below can be called from PostgreSQL shell and
+ * must be preceded by the above magic linker call. */
+Datum
+postgres_func(PG_FUNCTION_ARGS)
+{
+	/* Yes, I could have supplied the string literal
+	 * directly to that macro call. */
+	PG_RETURN_CSTRING(c_func());
+}
+```
+
+### SQL and Control Files
+
+Save as `my_extension--1.0.sql`:
+
+```sql
+-- It is a dummy SQL function that invokes our real C function
+-- with that same name.
+CREATE FUNCTION postgres_func()
+RETURNS cstring -- data type of the return value.
+AS 'MODULE_PATHNAME' -- expands to `module_pathname` value in control file.
+LANGUAGE C;
+
+-- You can insert arbitraty SQL code in here,
+-- views, table definitions, whatever.
+```
+
+Save as `my_extension.control`:
+
+```
+comment = 'Briefly describe your extension here'
+# This number corresponds to the above SQL file name.
+default_version = '1.0'
+# `$libdir` expands to `lib` directory path
+# under your PostgreSQL install (--prefix) directory.
+module_pathname = '$libdir/my_extension'
+```
+
+[Here][8] are all the possible values.
+
+### Makefile
+
+Run `pg_config` binary, and observe the output:
+
+```
+BINDIR = /home/username/.local/usr/psql/16/bin
+DOCDIR = /home/username/.local/usr/psql/16/share/doc/postgresql
+HTMLDIR = /home/username/.local/usr/psql/16/share/doc/postgresql/html
+INCLUDEDIR = /home/username/.local/usr/psql/16/include
+PKGINCLUDEDIR = /home/username/.local/usr/psql/16/include/postgresql
+INCLUDEDIR-SERVER = /home/username/.local/usr/psql/16/include/postgresql/server
+LIBDIR = /home/username/.local/usr/psql/16/lib64
+PKGLIBDIR = /home/username/.local/usr/psql/16/lib64/postgresql
+LOCALEDIR = /home/username/.local/usr/psql/16/share/locale
+MANDIR = /home/username/.local/usr/psql/16/share/man
+SHAREDIR = /home/username/.local/usr/psql/16/share/postgresql
+SYSCONFDIR = /home/username/.local/usr/psql/16/etc/postgresql
+PGXS = /home/username/.local/usr/psql/16/lib64/postgresql/pgxs/src/makefiles/pgxs.mk
+CONFIGURE = 
+CC = ccache cc
+CPPFLAGS = -D_GNU_SOURCE
+CFLAGS = -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wmissing-prototypes -Wpointer-arith -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wdeclaration-after-statement -Wno-format-truncation -Wno-stringop-truncation
+CFLAGS_SL = -fPIC
+LDFLAGS = -Wl,--as-needed
+LDFLAGS_EX = 
+LDFLAGS_SL = 
+LIBS = 
+VERSION = PostgreSQL 16.1
+```
+
+As you can see, it knows all about our PostgreSQL installation. You can ask
+`pg_config` to print out only the information you want:
+
+```
+$ pg_config --libdir --bindir
+/home/username/.local/usr/psql/16/lib64
+/home/username/.local/usr/psql/16/bin
+```
+
+Notice `--libdir` value is what `$libdir` in control file will expand to. Have
+a look at `--pgxs` value, it is a path to a `Makefile`. Open it and read the
+first few lines:
+
+```
+# This file contains generic rules to build many kinds of simple
+# extension modules.  You only need to set a few variables and include
+# this file, the rest will be done here.
+```
+
+The above tells us we do not have to write recipes in order to compile a
+PostgreSQL extension. Instead, we have to define some variables and include
+this file.
+
+Look further down to see how to include this file:
+
+```
+# Use the following layout for your Makefile:
+#
+#   [variable assignments, see below]
+#
+#   PG_CONFIG = pg_config
+#   PGXS := $(shell $(PG_CONFIG) --pgxs)
+#   include $(PGXS)
+#
+#   [custom rules, rarely necessary]
+```
+
+Basically, the above asks `pg_config` where to find `--pgxs` file and includes
+it. `PG_CONFIG` variable is defined to be able to supply custom path to
+`pg_config` binary.
+
+Look further down to see the variables you can define within the `Makefile` you
+are going to write:
+
+```
+# Set one of these three variables to specify what is built:
+#
+#   MODULES -- list of shared-library objects to be built from source files
+#     with same stem (do not include library suffixes in this list)
+#   MODULE_big -- a shared library to build from multiple source files
+#     (list object files in OBJS)
+#   PROGRAM -- an executable program to build (list object files in OBJS)
+#
+# The following variables can also be set:
+#
+#   EXTENSION -- name of extension (there must be a $EXTENSION.control file)
+#   MODULEDIR -- subdirectory of $PREFIX/share into which DATA and DOCS files
+#     should be installed (if not set, default is "extension" if EXTENSION
+#     is set, or "contrib" if not)
+#   DATA -- random files to install into $PREFIX/share/$MODULEDIR
+...
+```
+
+I will not include the full list, go see for yourself. So, now that we know how
+to write the `Makefile` for our extension, let us actually write it down:
+
+```Makefile
+# `my_extension.control` must exist.
+EXTENSION = my_extension
+# We want a single shared library.
+MODULE_big = my_extension
+# A single shared library from the following object files.
+# As we have a single source file, we have a single object file.
+OBJS = my_extension.o
+# Files to install along with the extension.
+DATA = my_extension--1.0.sql
+
+PG_CONFIG = pg_config
+PGXS := $(shell $(PG_CONFIG) --pgxs)
+include $(PGXS)
+```
+
+Save all the four files, invoke `make` to build the extension, `make install`
+to install it. (Re)start the server, connect with `psql` to it, then invoke
+`CREATE EXTENSION my_extension;`. Now you can call execute the function from
+the extension with `SELECT postgres_func();`
+
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
 [3]: https://www.gnu.org/software/autoconf/
@@ -125,3 +330,4 @@ directly `postgres -D /path/to/cluster/dir`.
 [5]: https://wiki.postgresql.org/wiki/Meson
 [6]: https://git-scm.com/docs/git-worktree/en
 [7]: https://www.postgresql.org/support/versioning/
+[8]: https://www.postgresql.org/docs/current/extend-extensions.html#EXTEND-EXTENSIONS-FILES
