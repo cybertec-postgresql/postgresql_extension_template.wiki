@@ -392,7 +392,8 @@ PostgreSQL also supplies [doxygen][10], but it is pointless as they do not
 write code comments in the required format so that doxygen can recognize them.
 
 A good way to get your feet wet is to participate in reviewing code during
-[commit fests][11].
+[commit fests][11]. You will not learn much by reading documentation, the main
+way to learn is to study other people's work.
 
 Your effort is all good, but it is crucial to reach out to other people for
 help. Join [mailing lists][12], attend [conferences][13], connect with other
@@ -403,6 +404,14 @@ It is worth saying that being a good database administrator is not necessary
 for being a good database developer. Also, there are no people who know all
 about PostgreSQL, neither developers, nor administrators. Developers in
 particular, quite often, specialize on certain areas of PostgreSQL.
+
+Working with PostgreSQL source code, you would have to navigate a large Git
+repository. You may find [`git bisect`][14] useful for finding a particular
+commit that introduced a given code snippet, [though it may not always
+work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
+identify commits. [`git blame`][16] will help you identify the latest commit to
+edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
+series of commits (a patch) to a different branch.
 
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
@@ -417,3 +426,7 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [11]: https://commitfest.postgresql.org/
 [12]: https://wiki.postgresql.org/wiki/Mailing_Lists
 [13]: https://www.postgresql.org/about/eventarchive/
+[14]: https://git-scm.com/docs/git-bisect
+[15]: https://github.com/git/git/blob/4590f2e9412378c61eac95966709c78766d326ba/Documentation/git-bisect-lk2009.txt#L752
+[16]: https://git-scm.com/docs/git-blame
+[17]: https://git-scm.com/docs/git-cherry-pick
