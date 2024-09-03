@@ -57,6 +57,58 @@ versions at a time.
 
 ## Run PostgreSQL
 
+This is what the folder structure looks like when you install multiple
+PostgreSQL major versions:
+
+```
+├── 13
+│   ├── bin
+│   ├── include
+│   ├── lib
+│   └── share
+├── 15
+│   ├── bin
+│   ├── include
+│   ├── lib
+│   └── share
+└── 16
+    ├── bin
+    ├── include
+    ├── lib64
+    └── share
+```
+
+To be able to execute PostgreSQL binaries by name, you have to add the
+appropriate `bin` folder to your `$PATH`. For the development purposes it is
+also necessary to switch `bin` directories quickly, without doing `export
+PATH="$PATH:/whatever/path`. Here is a shell function to serve that particular
+purpose:
+
+```bash
+# Choose PostgreSQL bin directory and append it to your $PATH.
+pgenv() {
+	# Major version
+	_pg_ver="$1"
+	# Full PostgreSQL `bin` directory path.
+	_pg_path="$HOME/.local/usr/psql/$_pg_ver/bin"
+
+	# Freak out if such a directory does not exist.
+	if [ ! -d "$_pg_path" ]; then
+		echo "$_pg_path does not exist"
+		return 1
+	fi
+
+	# Remove all paths from $PATH that have `psql` directory in them.
+	_clean_path="$(echo "$PATH" | tr ':' '\n' | grep -v psql | tr '\n' ':')"
+	# Export new `bin` directory.
+	export PATH="${_pg_path}:${_clean_path}"
+}
+```
+
+Append the above function your `~/.bashrc` or `~/.zshrc`, and reload your shell
+config. If you want to work with PostgreSQL 16, run `pgenv 16` in your terminal
+window. To change the version, just call it again with a different number.
+
 `pg_ctl -D /path/to/cluster/dir start` is usually used to start PostgreSQL. To
 run the server in the foreground and see the logs, start the server binary
 directly `postgres -D /path/to/cluster/dir`.
