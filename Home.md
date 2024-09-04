@@ -23,10 +23,7 @@ For absolute beginners.
 
 This article is a proper aggregation of the information already available at
 the time of writing. My goal is not to duplicate information, but to lead you
-through it step by step.
-
-Your objective is not to learn how to do things, but to learn to figure it our
-yourself. It is important to do it as you read it.
+through it step by step. It is important to do it as you read it.
 
 ## Compile and Install PostgreSQL
 
