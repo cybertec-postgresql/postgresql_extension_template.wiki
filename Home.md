@@ -376,6 +376,8 @@ civilized, I have never seen hostility, so do not hesitate asking.
 
 ### Navigating the Code
 
+#### Git
+
 Working with PostgreSQL source code, you would have to navigate a large Git
 repository. You may find [`git bisect`][14] useful for finding a particular
 commit that introduced a given code snippet, [though it may not always
@@ -383,6 +385,9 @@ work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
 identify commits. [`git blame`][16] will help you identify the latest commit to
 edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
 series of commits (a patch) to a different branch.
+
+
+#### LSP
 
 Code comments atop function definitions are extremely helpful, which is why you
 must configure your code editor to be able to quickly jump to structure and
@@ -451,6 +456,15 @@ variable:
 
 ![LSP References](lsp-references.png)
 
+#### Tree-sitter
+
+[Tree-sitter][23] is extremely helpful in navigating the code. It is a generic
+language parser and syntax tree generator. Among many things it provides a
+proper syntax highlight based on syntax tree (not regular expressions) and
+allows navigating the project symbols:
+
+![Tree-sitter](tree-sitter.png)
+
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
 [3]: https://www.gnu.org/software/autoconf/
@@ -473,3 +487,4 @@ variable:
 [20]: https://clang.llvm.org/
 [21]: https://clangd.llvm.org/installation.html
 [22]: https://neovim.io/
+[23]: https://tree-sitter.github.io/tree-sitter/
