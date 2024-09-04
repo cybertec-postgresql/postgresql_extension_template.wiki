@@ -333,18 +333,25 @@ do not follow all the steps outlined in the installation requirements.
 ## Core Contributions
 
 There is no outlined procedure on how to do it, and there is no precise
-definition of prerequisites either. There can only be a list of advice to
-follow, which can never be complete.
+definition of prerequisites either. There can only be a an everlasting list of
+advice to follow.
+
+A good way to get your feet wet is to participate in reviewing code during
+[commit fests][11].
+
+### Getting Help
 
 First thing you absolutely have to do is to read [this book][9], it is the
 greatest overview of PostgreSQL *internals* out there. The book itself is brief
 and to the point.
 
+PostgreSQL [doxygen][10] is pointless.
+
 Second source of useful information are `README` files scattered across the
 source tree, use `find` to find them:
 
 ```
-$ find . -iname readme
+$ find /path/to/postgresql/repository -iname readme
 ./src/backend/utils/mb/README
 ./src/backend/utils/misc/README
 ./src/backend/access/gist/README
@@ -362,7 +369,24 @@ $ find . -iname readme
 ...
 ```
 
-Third is the comments above the funciton definitions (not prototypes):
+Your effort is all good, but it is crucial to reach out to other people for
+help. Join [mailing lists][12], attend [conferences][13], connect with other
+developers using whatever means. I would judge PostgreSQL community as
+civilized, I have never seen hostility, so do not hesitate asking.
+
+### Navigating the Code
+
+Working with PostgreSQL source code, you would have to navigate a large Git
+repository. You may find [`git bisect`][14] useful for finding a particular
+commit that introduced a given code snippet, [though it may not always
+work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
+identify commits. [`git blame`][16] will help you identify the latest commit to
+edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
+series of commits (a patch) to a different branch.
+
+Code comments atop function definitions are extremely helpful, which is why you
+must configure your code editor to be able to quickly jump to structure and
+function definitions:
 
 ```c
 /*
@@ -385,33 +409,47 @@ execCurrentOf(CurrentOfExpr *cexpr,
 {
 ```
 
-This is the reason why it necessary to configure your code editor so that you
-can quickly jump to function/structure definitions.
+Meson compilations of PostgreSQL yield [`compile_commands.json`][18],
+take a peek at it:
 
-PostgreSQL also supplies [doxygen][10], but it is pointless as they do not
-write code comments in the required format so that doxygen can recognize them.
+```json
+[
+  {
+    "directory": "/home/uninstance/dev/c/rel16/build",
+    "command": "ccache cc -Isrc/port/libpgport_srv_crc.a.p -Isrc/include -I../src/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fno-strict-aliasing -fwrapv -fexcess-precision=standard -D_GNU_SOURCE -Wmissing-prototypes -Wpointer-arith -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wdeclaration-after-statement -Wno-format-truncation -Wno-stringop-truncation -fPIC -DBUILDING_DLL -msse4.2 -MD -MQ src/port/libpgport_srv_crc.a.p/pg_crc32c_sse42.c.o -MF src/port/libpgport_srv_crc.a.p/pg_crc32c_sse42.c.o.d -o src/port/libpgport_srv_crc.a.p/pg_crc32c_sse42.c.o -c ../src/port/pg_crc32c_sse42.c",
+    "file": "../src/port/pg_crc32c_sse42.c",
+    "output": "src/port/libpgport_srv_crc.a.p/pg_crc32c_sse42.c.o"
+  },
+  {
+    "directory": "/home/uninstance/dev/c/rel16/build",
+    "command": "ccache cc -Isrc/port/libpgport_srv.a.p -Isrc/include -I../src/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fno-strict-aliasing -fwrapv -fexcess-precision=standard -D_GNU_SOURCE -Wmissing-prototypes -Wpointer-arith -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wdeclaration-after-statement -Wno-format-truncation -Wno-stringop-truncation -fPIC -DBUILDING_DLL -MD -MQ src/port/libpgport_srv.a.p/bsearch_arg.c.o -MF src/port/libpgport_srv.a.p/bsearch_arg.c.o.d -o src/port/libpgport_srv.a.p/bsearch_arg.c.o -c ../src/port/bsearch_arg.c",
+    "file": "../src/port/bsearch_arg.c",
+    "output": "src/port/libpgport_srv.a.p/bsearch_arg.c.o"
+  },
+  {
+    "directory": "/home/uninstance/dev/c/rel16/build",
+```
 
-A good way to get your feet wet is to participate in reviewing code during
-[commit fests][11]. You will not learn much by reading documentation, the main
-way to learn is to study other people's work.
+It is literally the entire sequence of compilation commands, it will help our
+code editor to natigate the source tree. Miscrosoft released [Language Server
+Protocol][19] specification, it is a standard for code completion. For any text
+editor to provide code completion and advanced features like code actions, or
+jumping to definitions *in any language*, it only has to speak LSP. Text
+editors support LSP either natively or via plugins. [Neovim][22], for instance,
+supports LSP natively. [Clang][20] toolchain provides [clangd][21], the
+language server for C and C++. This particular language server requires the
+aforementioned `compile_commands.json` to work.
 
-Your effort is all good, but it is crucial to reach out to other people for
-help. Join [mailing lists][12], attend [conferences][13], connect with other
-developers using whatever means. I would judge PostgreSQL community as
-civilized, I have never seen hostility, so do not hesitate asking.
+In summary, for code completion and navigation you need:
 
-It is worth saying that being a good database administrator is not necessary
-for being a good database developer. Also, there are no people who know all
-about PostgreSQL, neither developers, nor administrators. Developers in
-particular, quite often, specialize on certain areas of PostgreSQL.
+* Text editor of your choice with LSP support.
+* C/C++ language server, clangd.
+* `compile_commands.json`, generated by Meson.
 
-Working with PostgreSQL source code, you would have to navigate a large Git
-repository. You may find [`git bisect`][14] useful for finding a particular
-commit that introduced a given code snippet, [though it may not always
-work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
-identify commits. [`git blame`][16] will help you identify the latest commit to
-edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
-series of commits (a patch) to a different branch.
+Here is LSP in action, it allows me to see all the references of `portal`
+variable:
+
+![LSP References](lsp-references.png)
 
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
@@ -430,3 +468,8 @@ series of commits (a patch) to a different branch.
 [15]: https://github.com/git/git/blob/4590f2e9412378c61eac95966709c78766d326ba/Documentation/git-bisect-lk2009.txt#L752
 [16]: https://git-scm.com/docs/git-blame
 [17]: https://git-scm.com/docs/git-cherry-pick
+[18]: https://clangd.llvm.org/design/compile-commands
+[19]: https://microsoft.github.io/language-server-protocol/
+[20]: https://clang.llvm.org/
+[21]: https://clangd.llvm.org/installation.html
+[22]: https://neovim.io/
