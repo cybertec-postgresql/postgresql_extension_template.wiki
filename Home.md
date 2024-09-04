@@ -384,8 +384,9 @@ commit that introduced a given code snippet, [though it may not always
 work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
 identify commits. [`git blame`][16] will help you identify the latest commit to
 edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
-series of commits (a patch) to a different branch.
-
+series of commits (a patch) to a different branch. I love cherry-pick
+because it never fails, it wants you to manually resolve conflicts on the way
+rather than abort the whole thing, unlike `git apply`.
 
 #### LSP
 
