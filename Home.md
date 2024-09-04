@@ -318,8 +318,8 @@ include $(PGXS)
 
 Save all the four files, invoke `make` to build the extension, `make install`
 to install it. (Re)start the server, connect with `psql` to it, then invoke
-`CREATE EXTENSION my_extension;`. Now you can call execute the function from
-the extension with `SELECT postgres_func();`
+`CREATE EXTENSION my_extension;`. Now you can call the function from the
+extension with `SELECT postgres_func();`
 
 At this point you should look around, investigate, make sure you understand
 everything you have just read. Most importantly, *try to break things*, observe
