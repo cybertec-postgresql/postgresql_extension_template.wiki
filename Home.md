@@ -36,8 +36,8 @@ enabling/disabling features. PostgreSQL versions `16` and newer use [Meson][2]
 build system, `15` and older rely on [GNU Autoconf][3].
 
 Different build systems require different commands to compile the source code.
-A simple online search would give [this][4] page with showing you how to
-compile PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
+A simple online search would give [this][4] page showing you how to compile
+PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
 
 To be able to work with multiple major versions simultaneously, create a [git
 worktree][6] per each major version. This allows one to work with multiple
