@@ -465,6 +465,13 @@ allows navigating the project symbols:
 
 ![Tree-sitter](tree-sitter.png)
 
+## Conclusion
+
+It is worth saying that being a good database administrator is not necessary
+for being a good database developer. Also, there are no people who know all
+about PostgreSQL, neither developers, nor administrators. Developers in
+particular, quite often, specialize on certain areas of PostgreSQL.
+
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
 [3]: https://www.gnu.org/software/autoconf/
