@@ -345,9 +345,9 @@ First thing you absolutely have to do is to read [this book][9], it is the
 greatest overview of PostgreSQL *internals* out there. The book itself is brief
 and to the point.
 
-[PostgreSQL doxygen][10] is pointless.
+[PostgreSQL doxygen][10] is pointless, read Git commit messages.
 
-Second source of useful information are `README` files scattered across the
+Third source of useful information are `README` files scattered across the
 source tree, use `find` to find them:
 
 ```
