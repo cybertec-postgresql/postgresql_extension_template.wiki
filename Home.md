@@ -437,12 +437,12 @@ take a peek at it:
 
 It is literally the entire sequence of compilation commands, it will help our
 code editor to natigate the source tree. Miscrosoft released [Language Server
-Protocol][19] specification, it is a standard for code completion. For any text
-editor to provide code completion and advanced features like code actions, or
-jumping to definitions *in any language*, it only has to speak LSP. Text
-editors support LSP either natively or via plugins. [Neovim][22], for instance,
-supports LSP natively. [Clang][20] toolchain provides [clangd][21], the
-language server for C and C++. This particular language server requires the
+Protocol][19] specification, it is a standard for code completion/navigation.
+For any text editor to provide code completion and advanced features like code
+actions, or jumping to definitions *in any language*, it only has to speak LSP.
+Text editors support LSP either natively or via plugins. [Neovim][22], for
+instance, supports LSP natively. [Clang][20] toolchain provides [clangd][21],
+the language server for C and C++. This particular language server requires the
 aforementioned `compile_commands.json` to work.
 
 In summary, for code completion and navigation you need:
