@@ -481,7 +481,7 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [7]: https://www.postgresql.org/support/versioning/
 [8]: https://www.postgresql.org/docs/current/extend-extensions.html#EXTEND-EXTENSIONS-FILES
 [9]: https://www.interdb.jp/pg/
-[10]: https://doxygen.postgresql.org/struct__avl__node.html
+[10]: https://doxygen.postgresql.org/
 [11]: https://commitfest.postgresql.org/
 [12]: https://wiki.postgresql.org/wiki/Mailing_Lists
 [13]: https://www.postgresql.org/about/eventarchive/
