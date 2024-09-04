@@ -39,8 +39,8 @@ Different build systems require different commands to compile the source code.
 A simple online search would give [this][4] page showing you how to compile
 PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
 
-To be able to work with multiple major versions simultaneously, create a [git
-worktree][6] per each major version. This allows one to work with multiple
+To be able to work with multiple major versions simultaneously, create a [`git
+worktree`][6] per each major version. This allows one to work with multiple
 branches at the same time. With worktrees there is no need to commit/stash
 changes, resolve conflicts, or lose build artifacts to switch branches.
 
