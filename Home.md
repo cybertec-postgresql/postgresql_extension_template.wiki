@@ -208,6 +208,7 @@ module_pathname = '$libdir/my_extension'
 Run `pg_config` binary, and observe the output:
 
 ```
+$ pg_config
 BINDIR = /home/username/.local/usr/psql/16/bin
 DOCDIR = /home/username/.local/usr/psql/16/share/doc/postgresql
 HTMLDIR = /home/username/.local/usr/psql/16/share/doc/postgresql/html
