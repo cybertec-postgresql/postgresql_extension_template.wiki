@@ -324,11 +324,13 @@ to install it. (Re)start the server, connect with `psql` to it, then invoke
 the extension with `SELECT postgres_func();`
 
 At this point you should look around, investigate, make sure you understand
-everything you have just read. Most importantly, *try to break things*,
-observe the errors, then fix them. Look at other extensions, try to install and
-use them, notice the differences in the process, some of them require more than
+everything you have just read. Most importantly, *try to break things*, observe
+the errors, then fix them. Look at other extensions, try to install and use
+them, notice the differences in the process, some of them require more than
 `CREATE EXTENSION ...;`. Try to break other extensions, see what happens if you
-do not follow all the steps outlined in the installation requirements.
+do not follow all the steps outlined in the installation requirements. Download
+[this extension template][24] I created and study it, it has things I will not
+mention in this article.
 
 ## Core Contributions
 
@@ -495,3 +497,4 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [21]: https://clangd.llvm.org/installation.html
 [22]: https://neovim.io/
 [23]: https://tree-sitter.github.io/tree-sitter/
+[24]: https://github.com/cybertec-postgresql/postgresql_extension_template
