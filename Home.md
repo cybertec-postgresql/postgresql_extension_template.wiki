@@ -539,10 +539,11 @@ variable:
 
 #### Tree-sitter
 
-[Tree-sitter][23] is extremely helpful in navigating the code. It is a generic
-language parser and syntax tree generator. Among many things it provides a
-proper syntax highlight based on syntax tree (not regular expressions) and
-allows navigating the project symbols:
+[Tree-sitter][23] is super helpful in navigating the code. It is a generic
+language parser and syntax tree generator. It integrates well with text/code
+editors. Among many things it provides a proper syntax highlight based on
+syntax tree (not regular expressions) and allows navigating the project
+symbols:
 
 ![Tree-sitter](tree-sitter.png)
 
