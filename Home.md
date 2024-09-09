@@ -388,6 +388,80 @@ series of commits (a patch) to a different branch. I love cherry-pick
 because it never fails, it wants you to manually resolve conflicts on the way
 rather than abort the whole thing, unlike `git apply`.
 
+#### Grep
+
+Have a look at a number of random PostgreSQL project function bodies:
+
+```c
+IndexBuildResult *
+hashbuild(Relation heap, Relation index, IndexInfo *indexInfo)
+{
+    /* ... */
+}
+
+void
+hashbuildempty(Relation index)
+{
+	/* ... */
+}
+
+void
+hashbuildempty(Relation index)
+{
+	/* ... */
+}
+```
+
+Notice the code style, each function name is at the beginning of the line and
+is followed by `(` character. It means you can find any function's body by name
+across the entire source tree:
+
+```
+$ grep -rni --include='*.c' ^hashbuild\(
+src/backend/access/hash/hash.c:115:hashbuild(Relation heap, Relation index, IndexInfo *indexInfo)
+```
+
+`grep` tells us the file path and the line number, and it works with any
+function. As [Neovim][22] allows specifying the line number to jump to, I can
+reach that function directly with `nvim +115 src/backend/access/bash/bash.c`.
+In fact, this can even be scripted:
+
+```sh
+#!/bin/bash
+# Find a given function witin a source tree and open the file at the exact
+# location in $EDITOR.
+
+# Terminate the script execution on any non-zero exit code.
+set -e
+
+_func_name=''
+
+# There are function names with underscores, like `init_custom_variable(...)`.
+# I would rather type `init custom variable` than `init_custom_variable`, and
+# then let the script substitute all space characters with underscores.
+#
+# Join arguments with '_'.
+for _arg in "$@"
+do
+	_func_name="${_func_name}_${_arg}"
+done
+# Remove the leading '_'.
+_func_name="${_func_name#_}"
+
+# Find that function.
+_location=$(grep -rni --include='*.c' ^"$_func_name" | head -n 1)
+# Parse its location and line number from grep output.
+IFS=':'
+read -r -a _lparts <<< "$_location"
+# Open the file.
+$EDITOR +"${_lparts[1]}" "${_lparts[0]}"
+```
+
+There is a function named `init_custom_variable(...)` somewhere within the
+source tree. To immediately open its body in my text editor I just have to type
+`ffunc init custom variable`. `ffunc` script will `grep` the function, parse
+its location and open it in my Neovim.
+
 #### LSP
 
 Code comments atop function definitions are extremely helpful, which is why you
