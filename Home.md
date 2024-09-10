@@ -345,7 +345,11 @@ First thing you absolutely have to do is to read [this book][9], it is the
 greatest overview of PostgreSQL *internals* out there. The book itself is brief
 and to the point.
 
-[PostgreSQL doxygen][10] is pointless, read Git commit messages.
+It is often helpful to identify an exact Git commit that introduced a certain
+interface and read the commit message to understand its purpose. More on that
+read further down.
+
+[PostgreSQL doxygen][10] is pointless.
 
 Third source of useful information are `README` files scattered across the
 source tree, use `find` to find them:
@@ -384,9 +388,9 @@ commit that introduced a given code snippet, [though it may not always
 work][15]. `git log -S'code_line' /path/to/file` sometimes also helps to
 identify commits. [`git blame`][16] will help you identify the latest commit to
 edit a particular line. [`git cherry-pick`][17] will help you to re-apply a
-series of commits (a patch) to a different branch. I love cherry-pick
-because it never fails, it wants you to manually resolve conflicts on the way
-rather than abort the whole thing, unlike `git apply`.
+series of commits (a patch) to a different branch. I like cherry-pick because
+it never fails, it wants you to manually resolve conflicts on the way rather
+than abort the whole thing.
 
 #### Grep
 
