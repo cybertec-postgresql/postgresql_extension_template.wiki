@@ -393,16 +393,16 @@ rather than abort the whole thing, unlike `git apply`.
 Have a look at a number of random PostgreSQL project function bodies:
 
 ```c
-IndexBuildResult *
-hashbuild(Relation heap, Relation index, IndexInfo *indexInfo)
+Datum
+hashhandler(PG_FUNCTION_ARGS)
 {
     /* ... */
 }
 
-void
-hashbuildempty(Relation index)
+IndexBuildResult *
+hashbuild(Relation heap, Relation index, IndexInfo *indexInfo)
 {
-	/* ... */
+    /* ... */
 }
 
 void
