@@ -380,6 +380,9 @@ civilized, I have never seen hostility, so do not hesitate asking.
 
 ### Navigating the Code
 
+The following is not a strict list, it is legal to adjust it to your
+preferences/environment.
+
 #### Git
 
 Working with PostgreSQL source code, you would have to navigate a large Git
