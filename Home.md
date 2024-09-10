@@ -472,8 +472,7 @@ its location and open it in my Neovim.
 #### LSP
 
 Code comments atop function definitions are extremely helpful, which is why you
-must configure your code editor to be able to quickly jump to structure and
-function definitions:
+must configure your code editor to be able to quickly jump to them:
 
 ```c
 /*
