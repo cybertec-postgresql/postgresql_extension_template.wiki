@@ -456,7 +456,7 @@ done
 _func_name="${_func_name#_}"
 
 # Find that function.
-_location=$(grep -rni --include='*.c' ^"$_func_name" | head -n 1)
+_location=$(grep -rni --include='*.c' "^$_func_name(" | head -n 1)
 # Parse its location and line number from grep output.
 IFS=':'
 read -r -a _lparts <<< "$_location"
