@@ -103,17 +103,34 @@ pgenv() {
 	# Export new `bin` directory.
 	export PATH="${_pg_path}:${_clean_path}"
 }
+# Call immediately to set a default version.
+pgenv 16
 ```
 
 Append the above function to your `~/.bashrc` or `~/.zshrc`, and reload your
-shell config. If you want to work with PostgreSQL 16, run `pgenv 16` in your
+shell config. If you want to work with PostgreSQL 17, run `pgenv 17` in your
 terminal window. To change the version, just call it again with a different
 number. To verify it works, invoke `which pg_config` to see which one it is
 going to be executed.
 
 `pg_ctl -D /path/to/cluster/dir start` is usually used to start PostgreSQL. To
 run the server in the foreground and see the logs, start the server binary
-directly `postgres -D /path/to/cluster/dir`.
+directly `postgres -D /path/to/cluster/dir`. Specifying `-D` gets annoying, as
+is telling `psql` what database to connect to. Define `PGDATA`, `PGDATABASE`,
+and the other [environment variables][26] in order to bypass that. I have the
+following attached to `pgenv` body:
+
+```bash
+# Set environment for PostgreSQL binaries.
+export PGHOST="localhost"
+export PGPORT="5432"
+export PGDATA="$HOME/.local/share/psql/$_pg_ver/main"
+export PGUSER="$USER"
+export PGDATABASE="postgres"
+```
+
+Now it is `postgres` instead of `postgres -D /path/to/cluster`, and `psql`
+instead of `psql database_name`.
 
 ## Extension Development
 
@@ -585,3 +602,4 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [23]: https://tree-sitter.github.io/tree-sitter/
 [24]: https://github.com/cybertec-postgresql/postgresql_extension_template
 [25]: https://github.com/rizsotto/Bear
+[26]: https://www.postgresql.org/docs/current/libpq-envars.html#LIBPQ-ENVARS
