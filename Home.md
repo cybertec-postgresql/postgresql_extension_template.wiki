@@ -99,7 +99,7 @@ pgenv() {
 	fi
 
 	# Remove all paths from $PATH that have `psql` directory in them.
-	_clean_path="$(echo "$PATH" | tr ':' '\n' | grep -v psql | tr '\n' ':')"
+	_clean_path="$(echo -n "$PATH" | tr ':' '\n' | grep -v psql | tr '\n' ':')"
 	# Export new `bin` directory.
 	export PATH="${_pg_path}:${_clean_path}"
 }
