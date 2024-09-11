@@ -359,8 +359,8 @@ A good way to get your feet wet is to participate in reviewing code during
 ### Getting Help
 
 First thing you absolutely have to do is to read [this book][9], it is the
-greatest overview of PostgreSQL *internals* out there. The book itself is
-brief, feels more like a series of articles, and to the point.
+greatest overview of PostgreSQL internals out there. The book itself is brief,
+feels more like a series of articles, and to the point.
 
 It is often helpful to identify an exact Git commit that introduced a certain
 interface and read the commit message to understand its purpose. More on that
