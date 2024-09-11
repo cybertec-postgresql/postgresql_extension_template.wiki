@@ -180,8 +180,8 @@ c_func(void)
 }
 
 PG_FUNCTION_INFO_V1(postgres_func);
-/* Functions defined like the one below can be called from PostgreSQL shell and
- * must be preceded by the above magic linker call. */
+/* Functions defined like the one below can be called from PostgreSQL shell
+ * and must be preceded by the above magic linker call. */
 Datum
 postgres_func(PG_FUNCTION_ARGS)
 {
