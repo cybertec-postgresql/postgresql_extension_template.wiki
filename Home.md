@@ -39,6 +39,11 @@ Different build systems require different commands to compile the source code.
 A simple online search would give [this][4] page showing you how to compile
 PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
 
+You will have to debug and [gather stack traces][27] **a lot**, so you must
+compile PostgreSQL with `-Og -g` flags to instruct C compiler to add debug
+symbols and not to optimize the code beyond sufficient: `meson setup
+-Dc_args='-Og -g' ...`.
+
 To be able to work with multiple major versions simultaneously, create a [`git
 worktree`][6] per each major version. This allows one to work with multiple
 branches at the same time. With worktrees there is no need to commit/stash
@@ -603,3 +608,4 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [24]: https://github.com/cybertec-postgresql/postgresql_extension_template
 [25]: https://github.com/rizsotto/Bear
 [26]: https://www.postgresql.org/docs/current/libpq-envars.html#LIBPQ-ENVARS
+[27]: https://wiki.postgresql.org/wiki/Getting_a_stack_trace_of_a_running_PostgreSQL_backend_on_Linux/BSD
