@@ -578,10 +578,16 @@ symbols:
 
 ## Conclusion
 
-It is worth saying that being a good database administrator is not necessary
-for being a good database developer. Also, there are no people who know all
-about PostgreSQL, neither developers, nor administrators. Developers in
-particular, quite often, specialize on certain areas of PostgreSQL.
+Read these [PostgreSQL Wiki][31] pages:
+
+* [Developer FAQ][29]
+* [Development information][30]
+* [So, you want to be a developer?][28]
+
+Being a good database administrator is not necessary for being a good database
+developer. Also, there are no people who know all about PostgreSQL, neither
+developers, nor administrators. Developers in particular, quite often,
+specialize on certain areas of PostgreSQL.
 
 [1]: https://git.postgresql.org/gitweb/
 [2]: https://mesonbuild.com/
@@ -610,3 +616,7 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [25]: https://github.com/rizsotto/Bear
 [26]: https://www.postgresql.org/docs/current/libpq-envars.html#LIBPQ-ENVARS
 [27]: https://wiki.postgresql.org/wiki/Getting_a_stack_trace_of_a_running_PostgreSQL_backend_on_Linux/BSD
+[28]: https://wiki.postgresql.org/wiki/So,_you_want_to_be_a_developer%3F
+[29]: https://wiki.postgresql.org/wiki/Developer_FAQ
+[30]: https://wiki.postgresql.org/wiki/Development_information
+[31]: https://wiki.postgresql.org/wiki/Main_Page
