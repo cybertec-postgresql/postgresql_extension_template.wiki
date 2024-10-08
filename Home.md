@@ -377,7 +377,7 @@ feels more like a series of articles, and to the point.
 Read [Git commit messages][32] that introduce the code snippets you are working
 with, it is usually the best source of information.
 
-[PostgreSQL doxygen][10] is pointless.
+[PostgreSQL Doxygen][10] is pointless.
 
 Third source of useful information are `README` files scattered across the
 source tree, use `find` to find them:
