@@ -374,9 +374,8 @@ First thing you absolutely have to do is to read [this book][9], it is the
 greatest overview of PostgreSQL internals out there. The book itself is brief,
 feels more like a series of articles, and to the point.
 
-It is often helpful to identify an exact Git commit that introduced a certain
-interface and read the commit message to understand its purpose. More on that
-read further down.
+Read [Git commit messages][32] messages that introduce the code snippets you
+are working with, it is usually the best source of information.
 
 [PostgreSQL doxygen][10] is pointless.
 
@@ -620,3 +619,4 @@ specialize on certain areas of PostgreSQL.
 [29]: https://wiki.postgresql.org/wiki/Developer_FAQ
 [30]: https://wiki.postgresql.org/wiki/Development_information
 [31]: https://wiki.postgresql.org/wiki/Main_Page
+[32]: https://git-scm.com/docs/git-log
