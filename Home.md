@@ -374,8 +374,8 @@ First thing you absolutely have to do is to read [this book][9], it is the
 greatest overview of PostgreSQL internals out there. The book itself is brief,
 feels more like a series of articles, and to the point.
 
-Read [Git commit messages][32] messages that introduce the code snippets you
-are working with, it is usually the best source of information.
+Read [Git commit messages][32] that introduce the code snippets you are working
+with, it is usually the best source of information.
 
 [PostgreSQL doxygen][10] is pointless.
 
