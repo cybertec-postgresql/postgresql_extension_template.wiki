@@ -123,7 +123,7 @@ run the server in the foreground and see the logs, start the server binary
 directly `postgres -D /path/to/cluster/dir`. Specifying `-D` gets annoying, as
 is telling `psql` what database to connect to. Define `PGDATA`, `PGDATABASE`,
 and the other [environment variables][26] in order to bypass that. I have the
-following attached to `pgenv` body:
+following attached to `pgenv` function body:
 
 ```bash
 # Set environment for PostgreSQL binaries.
