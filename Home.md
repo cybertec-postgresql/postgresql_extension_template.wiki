@@ -362,6 +362,12 @@ advice to follow.
 A good way to get your feet wet is to participate in reviewing code during
 [commit fests][11].
 
+Read these [PostgreSQL Wiki][31] pages:
+
+* [Developer FAQ][29]
+* [Development information][30]
+* [So, you want to be a developer?][28]
+
 ### Getting Help
 
 First thing you absolutely have to do is to read [this book][9], it is the
@@ -577,12 +583,6 @@ symbols:
 ![Tree-sitter](tree-sitter.png)
 
 ## Conclusion
-
-Read these [PostgreSQL Wiki][31] pages:
-
-* [Developer FAQ][29]
-* [Development information][30]
-* [So, you want to be a developer?][28]
 
 Being a good database administrator is not necessary for being a good database
 developer. Also, there are no people who know all about PostgreSQL, neither
