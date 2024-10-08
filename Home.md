@@ -588,7 +588,7 @@ particular, quite often, specialize on certain areas of PostgreSQL.
 [3]: https://www.gnu.org/software/autoconf/
 [4]: https://www.postgresql.org/docs/current/installation.html
 [5]: https://wiki.postgresql.org/wiki/Meson
-[6]: https://git-scm.com/docs/git-worktree/en
+[6]: https://git-scm.com/docs/git-worktree
 [7]: https://www.postgresql.org/support/versioning/
 [8]: https://www.postgresql.org/docs/current/extend-extensions.html#EXTEND-EXTENSIONS-FILES
 [9]: https://www.interdb.jp/pg/
