@@ -564,7 +564,7 @@ In summary, for code completion and navigation you need:
 does not work with extensions at the moment. And, obviously, it will not work
 with PostgreSQL versions 15 and older, as they do not use Meson. [Bear][25] can
 generate compile commands for arbitrary projects, including PostgreSQL
-extensions; simply start the build like that `bear -- make`.
+extensions; simply start the build like that: `bear -- make`.
 
 Here is LSP in action, it allows me to see all the references of `portal`
 variable:
