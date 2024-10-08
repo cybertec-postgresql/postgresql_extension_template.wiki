@@ -39,9 +39,9 @@ Different build systems require different commands to compile the source code.
 A simple online search would give [this][4] page showing you how to compile
 PostgreSQL. [Here][5] is a quick Meson and Autoconf command reference.
 
-You will have [gather stack traces][27] a lot, so you must compile PostgreSQL
-with `-Og -g` flags to instruct C compiler to add debug symbols and not to
-optimize the code beyond sufficient: `meson setup -Ddebug=true
+You will have to [gather stack traces][27] a lot, so you must compile
+PostgreSQL with `-Og -g` flags to instruct C compiler to add debug symbols and
+not to optimize the code beyond sufficient: `meson setup -Ddebug=true
 -Dbuildtype=debugoptimized ...`. These are the defaults, but it is nice to be
 aware of them.
 
