@@ -116,8 +116,8 @@ pgenv 16
 Append the above function to your `~/.bashrc` or `~/.zshrc`, and reload your
 shell config. If you want to work with PostgreSQL 17, run `pgenv 17` in your
 terminal window. To change the version, just call it again with a different
-number. To verify it works, invoke `which pg_config` to see which one it is
-going to be executed.
+number. To verify it works, invoke `which pg_config` to see which one is going
+to be executed.
 
 `pg_ctl -D /path/to/cluster/dir start` is usually used to start PostgreSQL. To
 run the server in the foreground and see the logs, start the server binary
